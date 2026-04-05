@@ -1,3 +1,4 @@
+// lib/main.dart
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:smart_home_v2/auth/auth_gate.dart';
@@ -14,7 +15,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // Initialize services
-  final authService = ApiAuthService(); // Use real API
+  final authService = ApiAuthService(); // Use your API backend
   final weatherService = RealWeatherService();
   final deviceService = HaDeviceService();
 

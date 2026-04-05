@@ -1,3 +1,4 @@
+// lib/auth/login_screen.dart
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:smart_home_v2/auth/auth_provider.dart';
@@ -70,7 +71,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    // Logo/Icon
+                    // Logo
                     Container(
                       padding: EdgeInsets.all(20),
                       decoration: BoxDecoration(
@@ -78,7 +79,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
-                        Icons.smart_button,
+                        Icons.home_filled,
                         size: 60,
                         color: Colors.blue.shade700,
                       ),
@@ -96,7 +97,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Sign in to continue',
+                      'Sign in to your account',
                       style: TextStyle(
                         fontSize: 16,
                         color: Colors.grey.shade600,
@@ -184,7 +185,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     const SizedBox(height: 16),
 
-                    // Demo Credentials Info
+                    // Demo Credentials
                     Container(
                       padding: EdgeInsets.all(16),
                       decoration: BoxDecoration(

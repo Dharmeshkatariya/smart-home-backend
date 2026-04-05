@@ -1,10 +1,10 @@
+// lib/auth/models/auth_user.dart
 class AuthUser {
   final String id;
   final String email;
   final String? username;
   final String? fullName;
   final String? role;
-  final String? tenantId;
   final String? token;
   final String? refreshToken;
 
@@ -14,7 +14,6 @@ class AuthUser {
     this.username,
     this.fullName,
     this.role,
-    this.tenantId,
     this.token,
     this.refreshToken,
   });
@@ -26,7 +25,6 @@ class AuthUser {
       "username": username,
       "fullName": fullName,
       "role": role,
-      "tenantId": tenantId,
       "token": token,
       "refreshToken": refreshToken,
     };
@@ -39,9 +37,8 @@ class AuthUser {
           json["userId"]?.toString() ?? "",
       email: json["email"] ?? "",
       username: json["username"] ?? json["email"],
-      fullName: json["fullName"] ?? json["name"] ?? json["displayName"],
+      fullName: json["fullName"] ?? json["fullname"] ?? json["name"],
       role: json["role"]?.toString(),
-      tenantId: json["tenantId"]?.toString(),
       token: json["token"] ?? json["accessToken"],
       refreshToken: json["refreshToken"],
     );

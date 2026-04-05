@@ -2,43 +2,59 @@ import 'package:smart_home_v2/devices/models/device_model.dart';
 import 'package:smart_home_v2/devices/power_state.dart';
 import 'package:smart_home_v2/devices/services/device_service.dart';
 
-class MockDeviceService {
-
-  final List<DeviceModel> _devices = [
-    DeviceModel(id: "1", name: "Living Room Light", powerState: PowerState.on, type: "light"),
-    DeviceModel(id: "2", name: "Bedroom Fan", powerState: PowerState.off, type: "fan")
+class MockDeviceService implements DeviceService {
+  List<DeviceModel> _devices = [
+    DeviceModel(
+      id: 'switch.living_room',
+      name: 'Living Room Light',
+      powerState: PowerState.off,
+      type: 'switch',
+    ),
+    DeviceModel(
+      id: 'switch.bedroom',
+      name: 'Bedroom Light',
+      powerState: PowerState.off,
+      type: 'switch',
+    ),
+    DeviceModel(
+      id: 'switch.kitchen',
+      name: 'Kitchen Light',
+      powerState: PowerState.off,
+      type: 'switch',
+    ),
+    DeviceModel(
+      id: 'fan.ceiling',
+      name: 'Ceiling Fan',
+      powerState: PowerState.off,
+      type: 'fan',
+    ),
+    DeviceModel(
+      id: 'switch.tv',
+      name: 'TV',
+      powerState: PowerState.off,
+      type: 'switch',
+    ),
   ];
 
   @override
-  Future<List<DeviceModel>> fetchDevices() async{
-
-    await Future.delayed(Duration(seconds: 2));
+  Future<List<DeviceModel>> fetchDevices() async {
+    // Simulate network delay
+    await Future.delayed(Duration(seconds: 1));
+    print('✅ Mock: Fetched ${_devices.length} devices');
     return _devices;
   }
 
   @override
-  Future<DeviceModel> toggleDevice(String id) async{
+  Future<void> toggleDevice(String id, bool isCurrentlyOn) async {
+    // Simulate network delay
+    await Future.delayed(Duration(milliseconds: 500));
 
-    await Future.delayed(Duration(seconds: 2));
-
-    int index = _devices.indexWhere((d)=>d.id == id);
-
-    final device = _devices[index];
-
-    final updatedDevice = DeviceModel(
-        id: device.id,
-        name: device.name,
-        powerState: device.powerState == PowerState.on ?  PowerState.off : PowerState.on  ,
-        type: device.type
-    );
-    _devices[index] = updatedDevice;
-
-    return updatedDevice;
-
-
+    final index = _devices.indexWhere((d) => d.id == id);
+    if (index != -1) {
+      _devices[index] = _devices[index].copyWith(
+          powerState: isCurrentlyOn ? PowerState.off : PowerState.on
+      );
+      print('✅ Mock: Toggled ${_devices[index].name} -> ${_devices[index].powerState}');
+    }
   }
-
-
-
-
 }

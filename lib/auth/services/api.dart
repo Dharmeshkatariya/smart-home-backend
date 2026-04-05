@@ -31,21 +31,32 @@ class ApiAuthService implements AuthService {
       print('📡 Response body: ${response.body}');
 
       if (response.statusCode == 200 || response.statusCode == 201) {
-        final data = jsonDecode(response.body);
+        final Map<String, dynamic> data = jsonDecode(response.body);
 
-        // Handle different response formats
-        final token = data['token'] ?? data['accessToken'] ?? data['data']['token'];
-        final userData = data['user'] ?? data['data']['user'] ?? data;
-        final refreshToken = data['refreshToken'] ?? data['data']['refreshToken'];
+        // Check if success is true
+        if (data['success'] != true) {
+          throw Exception(data['message'] ?? 'Login failed');
+        }
 
-        final authUser = AuthUser.fromJson({
-          ...userData,
-          'token': token,
-          'refreshToken': refreshToken,
-        });
+        // Extract data from response
+        final responseData = data['data'];
+
+        // Get user info
+        final Map<String, dynamic> userData = responseData['user'];
+        final String token = responseData['accessToken'];
+
+        // Create AuthUser object
+        final authUser = AuthUser(
+          id: userData['id'].toString(),
+          email: userData['email'],
+          username: userData['username'],
+          fullName: userData['fullName'],
+          role: userData['role'],
+          token: token,
+        );
 
         // Save auth data securely
-        await _saveAuthData(token, authUser.toJson(), refreshToken);
+        await _saveAuthData(token, authUser.toJson(), null);
         _cachedToken = token;
 
         print('✅ Login successful for user: ${authUser.email}');
@@ -106,17 +117,9 @@ class ApiAuthService implements AuthService {
           return AuthUser.fromJson(jsonDecode(userJson));
         }
       } else if (response.statusCode == 401) {
-        // Token expired, try to refresh
-        final newToken = await _refreshToken();
-        if (newToken != null) {
-          final userJson = await _storage.read(key: _userKey);
-          if (userJson != null) {
-            _cachedToken = newToken;
-            return AuthUser.fromJson(jsonDecode(userJson));
-          }
-        } else {
-          await _clearAuthData();
-        }
+        // Token expired, clear it
+        await _clearAuthData();
+        _cachedToken = null;
       }
     } catch (e) {
       print('Token validation error: $e');
@@ -173,19 +176,30 @@ class ApiAuthService implements AuthService {
         }),
       ).timeout(ApiConfig.timeout);
 
+      print('📡 Response status: ${response.statusCode}');
+      print('📡 Response body: ${response.body}');
+
       if (response.statusCode == 201 || response.statusCode == 200) {
-        final data = jsonDecode(response.body);
-        final token = data['token'] ?? data['accessToken'];
-        final userData = data['user'] ?? data['data']['user'] ?? data;
-        final refreshToken = data['refreshToken'];
+        final Map<String, dynamic> data = jsonDecode(response.body);
 
-        final authUser = AuthUser.fromJson({
-          ...userData,
-          'token': token,
-          'refreshToken': refreshToken,
-        });
+        if (data['success'] != true) {
+          throw Exception(data['message'] ?? 'Registration failed');
+        }
 
-        await _saveAuthData(token, authUser.toJson(), refreshToken);
+        final responseData = data['data'];
+        final userData = responseData['user'];
+        final token = responseData['accessToken'];
+
+        final authUser = AuthUser(
+          id: userData['id'].toString(),
+          email: userData['email'],
+          username: userData['username'],
+          fullName: userData['fullName'],
+          role: userData['role'],
+          token: token,
+        );
+
+        await _saveAuthData(token, authUser.toJson(), null);
         _cachedToken = token;
 
         print('✅ Registration successful for: $email');

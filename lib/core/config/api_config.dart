@@ -1,15 +1,13 @@
+// lib/core/config/api_config.dart
 class ApiConfig {
-  // For Android Emulator (your computer's localhost)
-  static const String baseUrl = 'http://10.0.2.2:3000/api';
+  // Production API on Render (deployed)
+  static const String baseUrl = 'https://smart-home-api-yaj7.onrender.com/api';
 
-  // For iOS Simulator
+  // For local testing (Android Emulator)
+  // static const String baseUrl = 'http://10.0.2.2:3000/api';
+
+  // For local testing (iOS Simulator)
   // static const String baseUrl = 'http://localhost:3000/api';
-
-  // For Physical Device (replace with your computer's IP)
-  // static const String baseUrl = 'http://192.168.1.100:3000/api';
-
-  // For Production
-  // static const String baseUrl = 'https://yourdomain.com/api';
 
   static const Duration timeout = Duration(seconds: 30);
 
